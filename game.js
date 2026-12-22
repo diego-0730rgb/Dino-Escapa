@@ -72,8 +72,8 @@ const SIZE = {
     centurionWidth: 135,
     centurionHeight: 125,
 
-    craterWidth: 145,
-    craterHeight: 65,
+    craterWidth: 125,
+    craterHeight: 55,
 
     stoneWidth: 65,
     stoneHeight: 55
