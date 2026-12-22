@@ -1,0 +1,379 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #17251d;
+    font-family: Arial, Helvetica, sans-serif;
+    touch-action: none;
+}
+
+#game-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #17251d;
+}
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}
+
+/* PANTALLAS */
+
+.screen {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(15, 30, 20, 0.72);
+    text-align: center;
+    padding: 15px;
+}
+
+.screen-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: min(90%, 430px);
+    max-height: 96%;
+
+    padding: 22px 20px;
+
+    overflow-y: auto;
+
+    background: rgba(255, 255, 255, 0.96);
+    border: 4px solid #344e30;
+    border-radius: 22px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.screen h1 {
+    color: #315e2b;
+    font-size: clamp(25px, 5vw, 42px);
+    font-weight: 900;
+}
+
+.screen p {
+    color: #444;
+    font-weight: bold;
+    font-size: clamp(13px, 2.5vw, 18px);
+}
+
+.screen h2 {
+    color: #df8d26;
+    font-size: clamp(27px, 5vw, 38px);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* PERSONAJE EN MENÚ */
+
+.menu-character {
+    display: block;
+
+    width: clamp(125px, 23vw, 190px);
+    height: clamp(100px, 20vw, 145px);
+
+    object-fit: contain;
+
+    image-rendering: auto;
+}
+
+/* PERSONAJE GAME OVER */
+
+.gameover-character {
+    display: block;
+
+    width: clamp(105px, 19vw, 155px);
+    height: clamp(85px, 17vw, 120px);
+
+    object-fit: contain;
+}
+
+/* BOTONES PRINCIPALES */
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    touch-action: none;
+}
+
+.main-button,
+.secondary-button {
+    width: 210px;
+    max-width: 100%;
+    padding: 14px 20px;
+
+    border: none;
+    border-radius: 13px;
+
+    font-size: 18px;
+    font-weight: 900;
+
+    transition: transform 0.12s, filter 0.12s;
+}
+
+.main-button {
+    color: white;
+    background: #52a83e;
+    box-shadow: 0 5px 0 #327128;
+}
+
+.secondary-button {
+    color: white;
+    background: #64748b;
+    box-shadow: 0 5px 0 #39465b;
+}
+
+.main-button:active,
+.secondary-button:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+/* INTERFAZ */
+
+#game-ui {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+}
+
+#pause-button {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+
+    width: 48px;
+    height: 48px;
+
+    border: 3px solid white;
+    border-radius: 12px;
+
+    background: rgba(32, 64, 35, 0.88);
+    color: white;
+
+    font-size: 25px;
+    font-weight: 900;
+
+    pointer-events: auto;
+}
+
+#score-container {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 8px 18px;
+
+    border: 2px solid white;
+    border-radius: 12px;
+
+    background: rgba(25, 50, 30, 0.85);
+    color: white;
+}
+
+#score-container span {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+#score-container strong {
+    font-size: 25px;
+}
+
+/* CONTROLES MÓVILES */
+
+#mobile-controls {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    pointer-events: none;
+}
+
+.movement-controls,
+.action-controls {
+    position: absolute;
+    bottom: max(22px, env(safe-area-inset-bottom));
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.movement-controls {
+    left: 22px;
+}
+
+.action-controls {
+    right: 24px;
+    bottom: max(35px, env(safe-area-inset-bottom));
+    align-items: flex-end;
+}
+
+.control-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: clamp(49px, 7vw, 67px);
+    height: clamp(49px, 7vw, 67px);
+
+    border: 3px solid rgba(255, 255, 255, 0.9);
+    border-radius: 17px;
+
+    color: white;
+    font-size: 25px;
+    font-weight: 900;
+
+    background: rgba(49, 79, 57, 0.82);
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.3);
+
+    pointer-events: auto;
+}
+
+.control-button:active,
+.control-button.active {
+    filter: brightness(1.3);
+}
+
+.jump-button {
+    background: rgba(41, 130, 202, 0.92);
+    margin-right: 5px;
+    transform: translateX(-18px);
+}
+
+.jump-button:active,
+.jump-button.active {
+    transform: translate(-18px, 4px);
+}
+
+.fire-button {
+    background: rgba(224, 111, 40, 0.94);
+    transform: translateY(-58px);
+}
+
+.fire-button:active,
+.fire-button.active {
+    transform: translateY(-54px);
+}
+
+/* ORIENTACIÓN */
+
+#orientation-screen {
+    display: none;
+
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+
+    justify-content: center;
+    align-items: center;
+
+    background: #17251d;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+#orientation-screen h2 {
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+#orientation-screen p {
+    font-size: 16px;
+    color: #d4e2d3;
+}
+
+@media screen and (orientation: portrait) and (max-width: 950px) {
+    #orientation-screen {
+        display: flex;
+    }
+}
+
+/* PANTALLAS PEQUEÑAS */
+
+@media screen and (max-height: 450px) {
+    .screen-content {
+        padding: 9px 16px;
+        gap: 6px;
+    }
+
+    .screen h1 {
+        font-size: 26px;
+    }
+
+    .menu-character {
+        width: 110px;
+        height: 75px;
+    }
+
+    .gameover-character {
+        width: 90px;
+        height: 65px;
+    }
+
+    .main-button,
+    .secondary-button {
+        padding: 9px;
+        font-size: 15px;
+    }
+
+    .movement-controls {
+        left: 16px;
+        bottom: 15px;
+    }
+
+    .action-controls {
+        right: 20px;
+        bottom: 24px;
+    }
+
+    #pause-button {
+        top: 8px;
+        left: 8px;
+    }
+
+    #score-container {
+        top: 8px;
+        right: 10px;
+    }
+}
+
+/* OCULTAR CONTROLES EN PC */
+
+@media (pointer: fine) {
+    #mobile-controls {
+        display: none !important;
+    }
+}

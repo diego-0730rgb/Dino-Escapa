@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <meta name="theme-color" content="#17251d">
+
+    <title>T-Rex Aventurero</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<main id="game-container">
+
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- PANTALLA DE INICIO -->
+    <section id="start-screen" class="screen">
+        <div class="screen-content start-content">
+
+            <h1>T-REX AVENTURERO</h1>
+
+            <img
+                src="assets/trex.png"
+                alt="T-Rex protagonista"
+                class="menu-character"
+            >
+
+            <p>¡Una aventura prehistórica!</p>
+
+            <button id="start-button" class="main-button">
+                INICIAR
+            </button>
+
+        </div>
+    </section>
+
+    <!-- PANTALLA DE PAUSA -->
+    <section id="pause-screen" class="screen hidden">
+        <div class="screen-content">
+
+            <h1>PAUSA</h1>
+
+            <button id="resume-button" class="main-button">
+                CONTINUAR
+            </button>
+
+            <button id="restart-pause-button" class="secondary-button">
+                REINICIAR
+            </button>
+
+        </div>
+    </section>
+
+    <!-- GAME OVER -->
+    <section id="gameover-screen" class="screen hidden">
+        <div class="screen-content gameover-content">
+
+            <h1>¡GAME OVER!</h1>
+
+            <img
+                src="assets/dinotriste.png"
+                alt="Dinosaurio triste"
+                class="gameover-character"
+            >
+
+            <p>Tu puntuación</p>
+            <h2 id="final-score">0</h2>
+
+            <p>Mejor puntuación</p>
+            <h2 id="best-score">0</h2>
+
+            <button id="retry-button" class="main-button">
+                VOLVER A JUGAR
+            </button>
+
+        </div>
+    </section>
+
+    <!-- INTERFAZ -->
+    <div id="game-ui" class="hidden">
+
+        <button id="pause-button" aria-label="Pausar">
+            Ⅱ
+        </button>
+
+        <div id="score-container">
+            <span>PUNTOS</span>
+            <strong id="score">0</strong>
+        </div>
+
+    </div>
+
+    <!-- AVISO DE ORIENTACIÓN -->
+    <div id="orientation-screen">
+        <div>
+            <h2>🦖 ¡Gira tu dispositivo!</h2>
+            <p>Este juego se disfruta en posición horizontal.</p>
+        </div>
+    </div>
+
+    <!-- CONTROLES MÓVILES -->
+    <div id="mobile-controls" class="hidden">
+
+        <div class="movement-controls">
+
+            <button class="control-button"
+                    id="left-button"
+                    aria-label="Mover a la izquierda">
+                ◀
+            </button>
+
+            <button class="control-button"
+                    id="right-button"
+                    aria-label="Mover a la derecha">
+                ▶
+            </button>
+
+        </div>
+
+        <div class="action-controls">
+
+            <button class="control-button jump-button"
+                    id="jump-button"
+                    aria-label="Saltar">
+                ▲
+            </button>
+
+            <button class="control-button fire-button"
+                    id="fire-button"
+                    aria-label="Lanzar piedra">
+                ●
+            </button>
+
+        </div>
+
+    </div>
+
+</main>
+
+<script src="game.js"></script>
+
+</body>
+</html>
