@@ -72,8 +72,8 @@ const SIZE = {
     centurionWidth: 135,
     centurionHeight: 125,
 
-    craterWidth: 125,
-    craterHeight: 55,
+    craterWidth: 110,
+    craterHeight: 48,
 
     stoneWidth: 65,
     stoneHeight: 55
@@ -129,8 +129,8 @@ function createPlayer() {
         speed: 5.2,
 
         // Salto aumentado y gravedad equilibrada.
-        jumpForce: -18.8,
-        gravity: 0.90,
+        jumpForce: -19.5,
+        gravity: 0.88,
 
         grounded: true,
         facing: 1,
@@ -559,8 +559,9 @@ function updatePlayer(dt) {
         const playerLeft = player.x + 20;
         const playerRight = player.x + player.width - 20;
 
-        const craterLeft = crater.x + 12;
-        const craterRight = crater.x + crater.width - 12;
+        // Zona central del cráter: solo el 50% de su ancho
+        const craterLeft = crater.x + crater.width * 0.325;
+        const craterRight = crater.x + crater.width * 0.675;
 
         const horizontalOverlap =
             playerLeft < craterRight &&
@@ -749,9 +750,9 @@ function updateSpawning(dt) {
         const difficulty = Math.min(score * 0.006, 0.65);
 
         enemyTimer =
-            1.8 + Math.random() * 2.2 - difficulty;
+            2.5 + Math.random() * 2.5 - (difficulty * 0.5);
 
-        enemyTimer = Math.max(0.8, enemyTimer);
+        enemyTimer = Math.max(1.4, enemyTimer);
     }
 
     if (craterTimer <= 0) {
